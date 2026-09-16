@@ -334,6 +334,9 @@ app.post(
             const {
     shopName,
     ownerName,
+    email,
+    mobile,
+    password,
     address,
     city,
     active,
