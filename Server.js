@@ -471,13 +471,13 @@ app.post(
         try {
 
             const {
-                email,
+                mobile,
                 password
             } = req.body;
 
 
             if (
-                !email ||
+                !mobile ||
                 !password
             ) {
 
@@ -486,7 +486,7 @@ app.post(
                     success: false,
 
                     message:
-                        "Email and password required"
+                        "Mobile number and password required"
 
                 });
 
@@ -495,7 +495,7 @@ app.post(
 
             const shop =
                 await Shop.findOne({
-                    email: email
+                    mobile: mobile.trim()
                 });
 
 
@@ -545,6 +545,7 @@ app.post(
             });
 
         }
+
         catch (error) {
 
             console.log(
@@ -568,8 +569,7 @@ app.post(
 
     }
 );
-
-
+                    
 
 
 // ======================================
