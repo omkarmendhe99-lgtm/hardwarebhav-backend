@@ -292,6 +292,15 @@ const shopSchema = new mongoose.Schema(
             type: String,
             default: ""
         },
+        description: {
+    type: String,
+    default: ""
+},
+
+shopLogo: {
+    type: String,
+    default: ""
+},
 
         latitude: {
             type: Number,
@@ -743,16 +752,20 @@ app.put("/api/shops/:id", async (req, res) => {
     ownerName,
     address,
     city,
+    description,
+    shopLogo,
     active,
     approvalStatus
 } = req.body;
 
         const updateData = {
-            shopName,
-            ownerName,
-            address,
-            city
-        };
+    shopName,
+    ownerName,
+    address,
+    city,
+    description,
+    shopLogo
+};
 
         // Active status sirf tab update hoga
         // jab true ya false bheja jayega
